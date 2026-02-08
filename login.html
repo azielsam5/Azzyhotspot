@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset='utf-8'/><title>Login</title></head><body style="font-family:Arial;background:#fafafa;padding:20px">
+<h2>Login</h2>
+<input id="email" placeholder="Email"/><br/><br/>
+<input id="password" placeholder="Password" type="password"/><br/><br/>
+<button onclick="login()">Log in</button>
+<script>
+async function login(){
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const body = new URLSearchParams(); body.append('username', email); body.append('password', password);
+    const res = await fetch('http://localhost:8000/token', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body});
+    const data = await res.json();
+    if(data.access_token){ localStorage.setItem('token', data.access_token); alert('Logged in'); window.location='feed.html'; }
+    else alert('Login failed');
+}
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset='utf-8'/><title>AI Assistant</title></head><body style="font-family:Arial;background:#111;color:#eee;padding:20px">
+<h1>AI Assistant</h1>
+<textarea id="message" style="width:100%;height:120px" placeholder="Tell the AI what you're working on..."></textarea><br/><br/>
+<button onclick="send()">Send</button>
+<div id="responses"></div>
+<script>
+function token(){return localStorage.getItem('token');}
+async function send(){
+    const message=document.getElementById('message').value;
+    const res = await fetch('http://localhost:8000/ai/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token()},body: JSON.stringify({message})});
+    const data = await res.json();
+    const d=document.createElement('div'); d.style.background='#1b1b1b'; d.style.padding='10px'; d.style.borderRadius='8px'; d.style.marginTop='8px';
+    d.innerHTML='<strong>AI:</strong><p>'+data.response+'</p>'; document.getElementById('responses').prepend(d);
+}
+</script></body></html>

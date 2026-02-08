@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset='utf-8'/><title>Register</title></head><body style="font-family:Arial;padding:20px">
+<h2>Register</h2>
+<input id="name" placeholder="Name"/><br/><br/>
+<input id="email" placeholder="Email"/><br/><br/>
+<input id="password" placeholder="Password" type="password"/><br/><br/>
+<input id="bio" placeholder="Short bio"/><br/><br/>
+<button onclick="register()">Register</button>
+<script>
+async function register(){
+    const name=document.getElementById('name').value; const email=document.getElementById('email').value; const password=document.getElementById('password').value; const bio=document.getElementById('bio').value;
+    const res = await fetch('http://localhost:8000/register',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({name,email,password,bio})});
+    const data = await res.json(); alert('Registered. You can now log in.'); window.location='login.html';
+}
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset='utf-8'/><title>Dashboard</title></head><body style="font-family:Arial;padding:20px">
+<h1>Aziel Dashboard</h1>
+<input id="email" placeholder="Your email"/><button onclick="status()">Check Status</button><button onclick="renew()">Renew</button>
+<div id="info"></div>
+<script>
+function token(){return localStorage.getItem('token');}
+async function status(){
+    const email=document.getElementById('email').value;
+    const res = await fetch('http://localhost:8000/entrepreneur/status/'+encodeURIComponent(email), {headers:{'Authorization':'Bearer '+token()}});
+    const data = await res.json(); document.getElementById('info').innerText = JSON.stringify(data);
+}
+async function renew(){
+    const email=document.getElementById('email').value;
+    const res = await fetch('http://localhost:8000/entrepreneur/renew/'+encodeURIComponent(email), {headers:{'Authorization':'Bearer '+token()}});
+    const data = await res.json();
+    if(data.renewal_url) window.open(data.renewal_url, '_blank');
+    else alert('No renewal URL');
+}
+</script></body></html>

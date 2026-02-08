@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset='utf-8'/><title>Feed</title></head><body style="font-family:Arial;background:#121212;color:#eee;padding:20px">
+<h1>Aziel — Feed</h1>
+<div style="background:#1e1e1e;padding:12px;border-radius:8px;margin-bottom:12px">
+  <textarea id="content" placeholder="What are you working on?" style="width:100%;height:80px"></textarea><br/><br/>
+  <input id="image_url" placeholder="Image URL (optional)"/><button onclick="post()" style="margin-left:8px">Post</button>
+</div>
+<div id="feed"></div>
+<script>
+function token(){return localStorage.getItem('token');}
+async function post(){
+    const content=document.getElementById('content').value; const image_url=document.getElementById('image_url').value;
+    const res = await fetch('http://localhost:8000/posts',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token()},body: JSON.stringify({content,image_url})});
+    const data = await res.json(); if(data.ok){ alert('Posted'); load(); }
+}
+async function load(){
+    const res = await fetch('http://localhost:8000/feed',{headers:{'Authorization':'Bearer '+token()}});
+    const data = await res.json(); const el=document.getElementById('feed'); el.innerHTML='';
+    data.posts.forEach(p=>{ const d=document.createElement('div'); d.style.background='#1b1b1b'; d.style.padding='12px'; d.style.borderRadius='8px'; d.style.marginBottom='8px'; d.innerHTML='<strong>'+p.user.name+'</strong><p>'+ (p.content||'') + (p.image_url?'<br/><img src="'+p.image_url+'" style="max-width:200px;border-radius:6px"/>':'') +'</p>'; el.appendChild(d); });
+}
+load();
+</script></body></html>
